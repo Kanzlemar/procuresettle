@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/verify-evidence-checksums.py."""
+"""Tests for scripts/verify-evidence-checksums.py (sync & verification)."""
 
 from __future__ import annotations
 
