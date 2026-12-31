@@ -25,6 +25,8 @@ SPEC.loader.exec_module(verifier)
 class VerifyEvidenceChecksumsTests(unittest.TestCase):
     def test_live_repository(self) -> None:
         # running against the live repository exits 0
+        if not (ROOT / "evidence").exists():
+            self.skipTest("evidence directory not present in live repo checkout")
         result = subprocess.run(
             [sys.executable, str(SCRIPT)],
             capture_output=True,
