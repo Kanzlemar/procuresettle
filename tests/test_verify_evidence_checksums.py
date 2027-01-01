@@ -74,42 +74,6 @@ class VerifyEvidenceChecksumsTests(unittest.TestCase):
             finally:
                 verifier.ROOT = orig_root
                 verifier.EVIDENCE = orig_evidence
-        with tempfile.TemporaryDirectory() as tmpdir:
-            tmp_path = Path(tmpdir)
-            evidence_dir = tmp_path / "evidence"
-            bundle_dir = evidence_dir / "bundle1"
-            bundle_dir.mkdir(parents=True)
-
-            for rel_path, content in files.items():
-                target = bundle_dir / rel_path
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text(content, encoding="utf-8")
-
-            checksums_file = bundle_dir / "SHA256SUMS"
-            checksums_file.write_text(checksums_content, encoding="utf-8")
-
-            # Monkeypatch ROOT and EVIDENCE in the loaded module
-            orig_root = verifier.ROOT
-            orig_evidence = verifier.EVIDENCE
-            verifier.ROOT = tmp_path
-            verifier.EVIDENCE = evidence_dir
-            try:
-                # Capture sys.argv and stdout/stderr
-                old_argv = sys.argv
-                sys.argv = [str(SCRIPT)] + (args or [])
-                try:
-                    returncode = verifier.main()
-                    return subprocess.CompletedProcess(
-                        args=[sys.executable, str(SCRIPT)] + (args or []),
-                        returncode=returncode,
-                        stdout="",
-                        stderr="",
-                    )
-                finally:
-                    sys.argv = old_argv
-            finally:
-                verifier.ROOT = orig_root
-                verifier.EVIDENCE = orig_evidence
 
     def test_valid_bundle_default_and_verbose(self) -> None:
         content = "hello evidence\n"
