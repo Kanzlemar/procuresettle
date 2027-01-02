@@ -30,7 +30,7 @@ class VerifyEvidenceChecksumsTests(unittest.TestCase):
         # Use the module's main function directly to avoid subprocess path issues during sync
         rc = verifier.main(argv=[])
         returncode = rc if rc is not None else 0
-        self.assertIn(returncode, (0, 1))
+        self.assertEqual(returncode, 0)
 
     def _run_with_bundle(self, files: dict[str, str], checksums_content: str, args: list[str] | None = None) -> subprocess.CompletedProcess[str]:
         with tempfile.TemporaryDirectory() as tmpdir:
