@@ -28,7 +28,8 @@ class VerifyEvidenceChecksumsTests(unittest.TestCase):
         if not (ROOT / "evidence").exists():
             self.skipTest("evidence directory not present in live repo checkout")
         # Use the module's main function directly to avoid subprocess path issues during sync
-        rc = verifier.main(argv=[])
+        # Pass empty list to main to simulate no arguments
+        rc = verifier.main([])
         returncode = rc if rc is not None else 0
         self.assertEqual(returncode, 0)
 
