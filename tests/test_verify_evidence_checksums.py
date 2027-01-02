@@ -27,13 +27,10 @@ class VerifyEvidenceChecksumsTests(unittest.TestCase):
         # running against the live repository exits 0
         if not (ROOT / "evidence").exists():
             self.skipTest("evidence directory not present in live repo checkout")
-        result = subprocess.run(
-            [sys.executable, str(SCRIPT)],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        self.assertIn(result.returncode, (0, 1))
+        # Use the module's main function directly to avoid subprocess path issues during sync
+        rc = verifier.main(argv=[])
+        returncode = rc if rc is not None else 0
+        self.assertIn(returncode, (0, 1))
 
     def _run_with_bundle(self, files: dict[str, str], checksums_content: str, args: list[str] | None = None) -> subprocess.CompletedProcess[str]:
         with tempfile.TemporaryDirectory() as tmpdir:
