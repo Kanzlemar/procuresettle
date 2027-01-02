@@ -151,6 +151,8 @@ class VerifyEvidenceChecksumsTests(unittest.TestCase):
         digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
         files = {"file1.txt": content, "extra.txt": "extra\n"}
         checksums = f"{digest} file1.txt\n"
+        res = self._run_with_bundle(files, checksums)
+        self.assertEqual(res.returncode, 1)
 
 if __name__ == "__main__":
     unittest.main()
